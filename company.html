@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会社概要 | 須谷鉄工所</title>
+  <meta name="description" content="須谷鉄工所の会社概要ページ。島根県出雲市で昭和45年創業、鉄工・金属加工の専門企業です。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: #1a1a2e;
+      color: #ffffff;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    /* ===== Header / Navigation ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span {
+      color: #e94560;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #e94560;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      padding: 160px 24px 80px;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at center, rgba(233, 69, 96, 0.05) 0%, transparent 70%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      margin-bottom: 16px;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 span {
+      color: #e94560;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 300;
+    }
+
+    .accent-line {
+      width: 60px;
+      height: 3px;
+      background-color: #e94560;
+      margin: 24px auto;
+    }
+
+    /* ===== Section Common ===== */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .section-title span {
+      color: #e94560;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 40px;
+    }
+
+    /* ===== Company Table ===== */
+    .company-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .company-table tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: background-color 0.3s ease;
+    }
+
+    .company-table tr:hover {
+      background-color: rgba(233, 69, 96, 0.05);
+    }
+
+    .company-table th,
+    .company-table td {
+      padding: 20px 16px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .company-table th {
+      width: 160px;
+      font-weight: 500;
+      color: #e94560;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .company-table td {
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* ===== Greeting Section ===== */
+    .greeting-section {
+      background: linear-gradient(135deg, rgba(22, 33, 62, 0.6) 0%, rgba(26, 26, 46, 0.8) 100%);
+      border: 1px solid rgba(233, 69, 96, 0.15);
+      border-radius: 12px;
+      padding: 48px;
+      margin-top: 0;
+    }
+
+    .greeting-content {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+    }
+
+    .greeting-text {
+      flex: 1;
+    }
+
+    .greeting-text p {
+      margin-bottom: 20px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 2;
+    }
+
+    .greeting-signature {
+      margin-top: 32px;
+      text-align: right;
+    }
+
+    .greeting-signature .title {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .greeting-signature .name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #e94560;
+      margin-top: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== Business Section ===== */
+    .business-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .business-card {
+      background: rgba(22, 33, 62, 0.5);
+      border: 1px solid rgba(233, 69, 96, 0.15);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .business-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(233, 69, 96, 0.5);
+    }
+
+    .business-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+
+    .business-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .business-card p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+    }
+
+    /* ===== Map Section ===== */
+    .map-wrapper {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(233, 69, 96, 0.2);
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 400px;
+      border: 0;
+      display: block;
+    }
+
+    .map-info {
+      margin-top: 24px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .map-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .map-info-item .label {
+      font-size: 0.85rem;
+      color: #e94560;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .map-info-item .value {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid rgba(233, 69, 96, 0.15);
+      margin-top: 40px;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 300;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: 0.8rem;
+      }
+
+      section {
+        padding: 60px 16px;
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+      }
+
+      .company-table th {
+        width: 100px;
+        font-size: 0.85rem;
+      }
+
+      .company-table th,
+      .company-table td {
+        padding: 14px 10px;
+        font-size: 0.9rem;
+      }
+
+      .greeting-section {
+        padding: 32px 20px;
+      }
+
+      .greeting-content {
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .business-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .map-wrapper iframe {
+        height: 280px;
+      }
+
+      .map-info {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 120px 16px 60px;
+      }
+
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+
+      .nav-logo {
+        font-size: 1rem;
+      }
+
+      .company-table th,
+      .company-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .company-table th {
+        padding-bottom: 4px;
+        border-bottom: none;
+      }
+
+      .company-table td {
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="index.html" class="nav-logo">須谷<span>鉄工所</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="company.html" class="active">会社概要</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>会社<span>概要</span></h1>
+      <div class="accent-line"></div>
+      <p>半世紀にわたり、鉄と向き合い続けてきた確かな技術</p>
+    </div>
+  </section>
+
+  <!-- Company Overview -->
+  <section id="overview">
+    <h2 class="section-title">会社<span>情報</span></h2>
+    <p class="section-subtitle">Company Information</p>
+    <table class="company-table">
+      <tbody>
+        <tr>
+          <th>会社名</th>
+          <td>須谷鉄工所</td>
+        </tr>
+        <tr>
+          <th>代表者</th>
+          <td>須谷 進</td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td>〒699-0631 島根県出雲市斐川町2961-5</td>
+        </tr>
+        <tr>
+          <th>創業</th>
+          <td>昭和45年（1970年）</td>
+        </tr>
+        <tr>
+          <th>従業員数</th>
+          <td>3名</td>
+        </tr>
+        <tr>
+          <th>事業内容</th>
+          <td>鉄骨加工・製作 / 金属溶接・切断加工 / 各種鋼材の曲げ・穴あけ加工 / 建築金物の製作・取付 / 農業用機械部品の製作・修理 / その他金属加工全般</td>
+        </tr>
+        <tr>
+          <th>設備</th>
+          <td>アーク溶接機 / 半自動溶接機（CO2・MAG） / ガス切断機 / 旋盤 / ボール盤 / 高速切断機 / ベンダー（曲げ加工機）</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Greeting -->
+  <section id="greeting">
+    <h2 class="section-title">代表<span>挨拶</span></h2>
+    <p class="section-subtitle">Message from the President</p>
+    <div class="greeting-section">
+      <div class="greeting-content">
+        <div class="greeting-text">
+          <p>
+            須谷鉄工所のホームページをご覧いただき、誠にありがとうございます。
+          </p>
+          <p>
+            当社は昭和45年、ここ島根県出雲市斐川町にて創業いたしました。以来50年以上にわたり、地域の皆さまに支えられながら、鉄工・金属加工の技術を磨き続けてまいりました。
+          </p>
+          <p>
+            鉄骨の加工・製作から、建築金物、農業機械の部品修理まで、「鉄のことなら何でも相談できる町工場」として、一つひとつのご依頼に丁寧にお応えすることを信条としております。大きな工場にはできない、小回りの利いた対応と、長年の経験に裏打ちされた確かな技術が私たちの強みです。
+          </p>
+          <p>
+            「こんなもの作れますか？」「この部品を直せますか？」——どんな小さなご相談でも構いません。鉄に関するお困りごとがございましたら、どうぞお気軽にお声がけください。
+          </p>
+          <div class="greeting-signature">
+            <p class="title">須谷鉄工所 代表</p>
+            <p class="name">須谷 進</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business -->
+  <section id="business">
+    <h2 class="section-title">事業<span>内容</span></h2>
+    <p class="section-subtitle">Our Services</p>
+    <div class="business-grid">
+      <div class="business-card">
+        <div class="icon">&#9881;</div>
+        <h3>鉄骨加工・製作</h3>
+        <p>建築・構造物に使用される鉄骨の加工・組立を行います。図面に基づく精密な加工から現場での取付作業まで一貫して対応いたします。</p>
+      </div>
+      <div class="business-card">
+        <div class="icon">&#9878;</div>
+        <h3>溶接・切断加工</h3>
+        <p>アーク溶接・半自動溶接・ガス切断など、多様な工法に対応。素材や用途に最適な方法で、高品質な加工を提供します。</p>
+      </div>
+      <div class="business-card">
+        <div class="icon">&#9874;</div>
+        <h3>建築金物・部品製作</h3>
+        <p>手すり・階段・門扉などの建築金物から、農業機械の部品製作・修理まで。オーダーメイドのご要望にも柔軟にお応えします。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Access Map -->
+  <section id="access">
+    <h2 class="section-title">アクセス<span>マップ</span></h2>
+    <p class="section-subtitle">Access</p>
+    <div class="map-wrapper">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3243.5!2d132.85!3d35.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z5bO25qC555yM5Ye66Zu25biC5paQ5bed55S6!5e0!3m2!1sja!2sjp!4v1700000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="須谷鉄工所 所在地マップ">
+      </iframe>
+    </div>
+    <div class="map-info">
+      <div class="map-info-item">
+        <span class="label">住所</span>
+        <span class="value">〒699-0631 島根県出雲市斐川町2961-5</span>
+      </div>
+      <div class="map-info-item">
+        <span class="label">アクセス</span>
+        <span class="value">JR山陰本線 直江駅より車で約10分</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 須谷鉄工所 All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>須谷鉄工所 | 確かな技術と信頼のものづくり</title>
+  <meta name="description" content="須谷鉄工所は、溶接・金属加工・オーダーメイド製作を手がける鉄工所です。確かな技術力で、お客様のご要望にお応えします。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="https://sutani-tekkou.com/wp-content/uploads/2022/12/cropped-須谷鉄工所-scaled-1-32x32.jpg" sizes="32x32">
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: #1a1a2e;
+      color: #ffffff;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(26, 26, 46, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(233, 69, 96, 0.2);
+      transition: background 0.3s ease;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+    }
+
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-text span {
+      color: #e94560;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #e94560;
+      transition: width 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: #e94560;
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(233, 69, 96, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(233, 69, 96, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(26, 26, 46, 0.8) 0%, transparent 70%);
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://sutani-tekkou.com/wp-content/uploads/2022/12/溶接-2.jpg') center center / cover no-repeat;
+      opacity: 0.2;
+      filter: grayscale(30%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      background: rgba(233, 69, 96, 0.15);
+      border: 1px solid rgba(233, 69, 96, 0.4);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #e94560;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 .accent {
+      color: #e94560;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 2.5rem;
+      line-height: 2;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: #e94560;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #d63050;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(233, 69, 96, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-outline:hover {
+      border-color: #e94560;
+      color: #e94560;
+      transform: translateY(-2px);
+    }
+
+    /* ===== Section Common ===== */
+    .section {
+      padding: 5rem 1.5rem;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #e94560;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== Services ===== */
+    .services {
+      background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #e94560, transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(233, 69, 96, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(233, 69, 96, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.8;
+    }
+
+    /* ===== About ===== */
+    .about {
+      background: #16213e;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), transparent);
+      border-radius: 8px;
+    }
+
+    .about-content h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .about-content h2 span {
+      color: #e94560;
+    }
+
+    .about-content p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 1.5rem;
+      line-height: 2;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #e94560;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 0.25rem;
+    }
+
+    /* ===== Gallery ===== */
+    .gallery {
+      background: linear-gradient(180deg, #16213e 0%, #1a1a2e 100%);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(to top, rgba(26, 26, 46, 0.8), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem;
+      z-index: 2;
+      transform: translateY(10px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-caption {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .gallery-caption h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .gallery-caption p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, #e94560 0%, #c93050 100%);
+      text-align: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .cta h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #1a1a2e;
+      font-weight: 700;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: #0f0f23;
+      padding: 3rem 1.5rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand .logo-text {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.8;
+    }
+
+    .footer-nav h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-nav ul {
+      list-style: none;
+    }
+
+    .footer-nav li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+      transition: color 0.3s ease;
+    }
+
+    .footer-nav a:hover {
+      color: #e94560;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(26, 26, 46, 0.98);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.25rem;
+        border-bottom: 1px solid rgba(233, 69, 96, 0.2);
+      }
+
+      .nav.active {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .stat-number {
+        font-size: 1.5rem;
+      }
+
+      .section {
+        padding: 3.5rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="https://sutani-tekkou.com/wp-content/uploads/2022/12/cropped-須谷鉄工所-scaled-1-180x180.jpg" alt="須谷鉄工所" width="40" height="40">
+        <div class="logo-text">須谷<span>鉄工所</span></div>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#services">事業内容</a>
+        <a href="#about">会社紹介</a>
+        <a href="#gallery">実績</a>
+        <a href="company.html">会社概要</a>
+        <a href="#contact" class="btn btn-primary" style="padding: 0.6rem 1.5rem; font-size: 0.85rem;">お問合わせ</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="メニューを開く">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">SUTANI IRONWORKS</div>
+      <h1>確かな技術で、<br><span class="accent">鉄に命を吹き込む</span></h1>
+      <p>須谷鉄工所は、熟練の溶接技術と金属加工技術で<br>お客様のあらゆるご要望にお応えします。<br>オーダーメイド製作から修繕まで、お気軽にご相談ください。</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">お問合わせはこちら</a>
+        <a href="#services" class="btn btn-outline">事業内容を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section services" id="services">
+    <div class="section-inner">
+      <div class="section-header fade-in">
+        <div class="section-label">Services</div>
+        <h2 class="section-title">事業内容</h2>
+        <p class="section-desc">長年培った技術と経験で、幅広い金属加工ニーズにお応えします。</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon">&#x1F525;</div>
+          <h3>溶接加工</h3>
+          <p>アーク溶接、TIG溶接、半自動溶接など、各種溶接技術に対応。鉄・ステンレス・アルミなど、素材に合わせた最適な溶接をご提供します。</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">&#x2699;</div>
+          <h3>金属加工・製缶</h3>
+          <p>切断・曲げ・穴あけなどの金属加工全般に対応。図面からの製作はもちろん、現物からの加工も承ります。</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">&#x1F527;</div>
+          <h3>オーダーメイド製作</h3>
+          <p>お客様のご要望に合わせた一点物の製作。手すり・門扉・看板フレームなど、既製品では対応できないものもお任せください。</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">&#x1F3D7;</div>
+          <h3>建築鉄骨</h3>
+          <p>建築用鉄骨の製作・加工を行います。小規模な構造物から対応可能。安全性と品質を第一に考えた施工を行います。</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">&#x1F6E0;</div>
+          <h3>修繕・補修</h3>
+          <p>既存設備や構造物の修繕・補修工事。老朽化した部品の交換から、現場での溶接補修まで柔軟に対応いたします。</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">&#x1F4D0;</div>
+          <h3>設計・相談</h3>
+          <p>「こんなものが欲しい」というアイデア段階からご相談いただけます。形状や素材のアドバイスも含め、最適なご提案をいたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-image fade-in">
+          <img src="https://sutani-tekkou.com/wp-content/uploads/2022/12/溶接-2-768x798.jpg" alt="溶接作業の様子" width="768" height="798" loading="lazy">
+        </div>
+        <div class="about-content fade-in">
+          <div class="section-label">About Us</div>
+          <h2>ものづくりへの<span>情熱</span>と<span>誠実</span>さ</h2>
+          <p>須谷鉄工所は、確かな溶接技術と金属加工の経験を活かし、お客様一人ひとりのご要望に丁寧にお応えしてまいりました。</p>
+          <p>大量生産では実現できない、細やかな対応と高い品質。それが私たちの強みです。小さな修繕から大きなプロジェクトまで、どんなご相談にも真摯に向き合います。</p>
+          <a href="company.html" class="btn btn-outline">会社概要を見る</a>
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-number">豊富</div>
+              <div class="stat-label">な実績</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">高品質</div>
+              <div class="stat-label">な仕上がり</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">迅速</div>
+              <div class="stat-label">な対応</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section gallery" id="gallery">
+    <div class="section-inner">
+      <div class="section-header fade-in">
+        <div class="section-label">Works</div>
+        <h2 class="section-title">実績ギャラリー</h2>
+        <p class="section-desc">これまでに手がけた施工事例の一部をご紹介します。</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-in">
+          <img src="https://sutani-tekkou.com/wp-content/uploads/2022/12/溶接-2.jpg" alt="溶接加工の実績" width="870" height="904" loading="lazy">
+          <div class="gallery-caption">
+            <h4>溶接加工</h4>
+            <p>精密な溶接技術</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img src="https://sutani-tekkou.com/wp-content/uploads/2022/12/溶接-2-768x798.jpg" alt="金属加工の実績" width="768" height="798" loading="lazy">
+          <div class="gallery-caption">
+            <h4>金属加工</h4>
+            <p>高品質な仕上がり</p>
+          </div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img src="https://sutani-tekkou.com/wp-content/uploads/2022/12/溶接-2-289x300.jpg" alt="製作事例" width="289" height="300" loading="lazy">
+          <div class="gallery-caption">
+            <h4>オーダーメイド</h4>
+            <p>ご要望に合わせた製作</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="contact">
+    <h2>まずはお気軽にご相談ください</h2>
+    <p>「こんなものを作りたい」「修理してほしい」など、どんな小さなことでもお問い合わせください。</p>
+    <a href="https://sutani-tekkou.com/" class="btn btn-white" target="_blank" rel="noopener">お問合わせページへ</a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo-text">須谷<span>鉄工所</span></div>
+          <p>確かな技術と信頼のものづくり。<br>溶接・金属加工・オーダーメイド製作なら須谷鉄工所にお任せください。</p>
+        </div>
+        <div class="footer-nav">
+          <h4>サイトマップ</h4>
+          <ul>
+            <li><a href="#services">事業内容</a></li>
+            <li><a href="#about">会社紹介</a></li>
+            <li><a href="#gallery">実績</a></li>
+            <li><a href="company.html">会社概要</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav">
+          <h4>外部リンク</h4>
+          <ul>
+            <li><a href="https://sutani-tekkou.com/" target="_blank" rel="noopener">公式サイト</a></li>
+            <li><a href="#contact">お問合わせ</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2024 須谷鉄工所 All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('nav').classList.toggle('active');
+    });
+
+    // Close nav on link click
+    document.querySelectorAll('.nav a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        document.getElementById('nav').classList.remove('active');
+      });
+    });
+
+    // Scroll animations
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(function(el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
